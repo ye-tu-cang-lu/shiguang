@@ -93,6 +93,30 @@
     const resultsList = document.getElementById('calResultsList');
     const filterCount = document.getElementById('calFilterCount');
 
+    const CAL_TEXT = {
+      "zh-CN":{title:"全球节日纪念日与主题",close:"关闭节日日历",prev:"上个月",next:"下个月",today:"回到今天",auto:"自动匹配今日节日",searchTitle:"全球节日与纪念日速查（支持中文、英文、国家或关键词）",search:"搜索：中秋 / Diwali / 地球日 / 钢琴 / Japan…",all:"全部",china:"中国与节气",global:"全球节日",intl:"国际纪念日",culture:"文化宗教",music:"音乐趣味",theme:"视觉主题库"},
+      "zh-TW":{title:"全球節日紀念日與主題",close:"關閉節日日曆",prev:"上個月",next:"下個月",today:"回到今天",auto:"自動配對今日節日",searchTitle:"全球節日與紀念日速查",search:"搜尋：中秋 / Diwali / 地球日 / 鋼琴 / Japan…",all:"全部",china:"中國與節氣",global:"全球節日",intl:"國際紀念日",culture:"文化宗教",music:"音樂趣味",theme:"視覺主題庫"},
+      en:{title:"Global Holidays, Observances & Themes",close:"Close calendar",prev:"Previous month",next:"Next month",today:"Today",auto:"Automatically match today's holiday",searchTitle:"Explore global holidays and observances",search:"Search: Diwali / Earth Day / Piano / Japan…",all:"All",china:"China & Solar Terms",global:"Global Holidays",intl:"International Days",culture:"Culture & Religion",music:"Music & Fun",theme:"Visual Theme Library"},
+      ja:{title:"世界の祝日・記念日とテーマ",close:"カレンダーを閉じる",prev:"前の月",next:"次の月",today:"今日",auto:"今日の祝日にテーマを自動設定",searchTitle:"世界の祝日・記念日を検索",search:"検索：Diwali / Earth Day / Piano / Japan…",all:"すべて",china:"中国・節気",global:"世界の祝日",intl:"国際デー",culture:"文化・宗教",music:"音楽・イベント",theme:"ビジュアルテーマ"},
+      ko:{title:"세계 공휴일·기념일 및 테마",close:"달력 닫기",prev:"이전 달",next:"다음 달",today:"오늘",auto:"오늘의 기념일 테마 자동 적용",searchTitle:"세계 공휴일 및 기념일 검색",search:"검색: Diwali / Earth Day / Piano / Japan…",all:"전체",china:"중국 절기",global:"세계 공휴일",intl:"국제 기념일",culture:"문화·종교",music:"음악·재미",theme:"비주얼 테마"}
+    };
+    function calText(key){const lang=window.__shiguangLanguage||"zh-CN";return (CAL_TEXT[lang]||CAL_TEXT["zh-CN"])[key]||CAL_TEXT["zh-CN"][key]||key;}
+    function applyCalendarLanguage(){
+      const lang=window.__shiguangLanguage||"zh-CN";
+      const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+      set("calModalTitle",calText("title"));set("calCloseBtn","×");set("calPrevMonthBtn","‹");set("calNextMonthBtn","›");set("calTodayBtn",calText("today"));
+      const close=document.getElementById("calCloseBtn");if(close)close.setAttribute("aria-label",calText("close"));
+      const prev=document.getElementById("calPrevMonthBtn");if(prev)prev.setAttribute("aria-label",calText("prev"));
+      const next=document.getElementById("calNextMonthBtn");if(next)next.setAttribute("aria-label",calText("next"));
+      const auto=document.querySelector(".cal-auto-row span:last-child");if(auto)auto.textContent=calText("auto");
+      const input=document.getElementById("calSearchInput");if(input){input.placeholder=calText("search");input.setAttribute("aria-label",calText("searchTitle"));}
+      const headings=document.querySelectorAll(".cal-modal .theme-section-title");if(headings[0])headings[0].textContent=calText("searchTitle");if(headings[1])headings[1].textContent=calText("theme");
+      if(catPills)catPills.querySelectorAll(".cal-cat-pill").forEach(btn=>btn.textContent=calText(btn.dataset.cat));
+      const weekdays=document.querySelector(".cal-weekdays");if(weekdays){const days=lang==="en"?["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]:lang==="ja"?["日","月","火","水","木","金","土"]:lang==="ko"?["일","월","화","수","목","금","토"]:["日","一","二","三","四","五","六"];weekdays.innerHTML=days.map(d=>"<span>"+d+"</span>").join("");}
+      renderCalendar();renderSelectedInfo(selectedDateKey);renderResults();
+    }
+
+
     function fmtDate(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
@@ -215,7 +239,7 @@
     }
 
     function renderCalendar() {
-      monthLabel.textContent = `${viewYear}年 ${viewMonth + 1}月`;
+      monthLabel.textContent = new Intl.DateTimeFormat(window.__shiguangLanguage || "zh-CN", {year:"numeric",month:"long"}).format(new Date(viewYear,viewMonth,1));
       daysGrid.innerHTML = '';
 
       const firstDay = new Date(viewYear, viewMonth, 1);
@@ -394,6 +418,9 @@
       localStorage.setItem(STORAGE_AUTO, String(autoToggle.checked));
       if (autoToggle.checked) applyTheme(detectTodayTheme(), true);
     });
+
+    applyCalendarLanguage();
+    window.addEventListener('shiguanglanguagechange', applyCalendarLanguage);
 
     // Initial theme bootstrap
     const savedTheme = localStorage.getItem(STORAGE_THEME);
