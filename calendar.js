@@ -94,11 +94,11 @@
     const filterCount = document.getElementById('calFilterCount');
 
     const CAL_TEXT = {
-      "zh-CN":{title:"全球节日纪念日与主题",close:"关闭节日日历",prev:"上个月",next:"下个月",today:"回到今天",auto:"自动匹配今日节日",searchTitle:"全球节日与纪念日速查（支持中文、英文、国家或关键词）",search:"搜索：中秋 / Diwali / 地球日 / 钢琴 / Japan…",all:"全部",china:"中国与节气",global:"全球节日",intl:"国际纪念日",culture:"文化宗教",music:"音乐趣味",theme:"视觉主题库"},
-      "zh-TW":{title:"全球節日紀念日與主題",close:"關閉節日日曆",prev:"上個月",next:"下個月",today:"回到今天",auto:"自動配對今日節日",searchTitle:"全球節日與紀念日速查",search:"搜尋：中秋 / Diwali / 地球日 / 鋼琴 / Japan…",all:"全部",china:"中國與節氣",global:"全球節日",intl:"國際紀念日",culture:"文化宗教",music:"音樂趣味",theme:"視覺主題庫"},
-      en:{title:"Global Holidays, Observances & Themes",close:"Close calendar",prev:"Previous month",next:"Next month",today:"Today",auto:"Automatically match today's holiday",searchTitle:"Explore global holidays and observances",search:"Search: Diwali / Earth Day / Piano / Japan…",all:"All",china:"China & Solar Terms",global:"Global Holidays",intl:"International Days",culture:"Culture & Religion",music:"Music & Fun",theme:"Visual Theme Library"},
-      ja:{title:"世界の祝日・記念日とテーマ",close:"カレンダーを閉じる",prev:"前の月",next:"次の月",today:"今日",auto:"今日の祝日にテーマを自動設定",searchTitle:"世界の祝日・記念日を検索",search:"検索：Diwali / Earth Day / Piano / Japan…",all:"すべて",china:"中国・節気",global:"世界の祝日",intl:"国際デー",culture:"文化・宗教",music:"音楽・イベント",theme:"ビジュアルテーマ"},
-      ko:{title:"세계 공휴일·기념일 및 테마",close:"달력 닫기",prev:"이전 달",next:"다음 달",today:"오늘",auto:"오늘의 기념일 테마 자동 적용",searchTitle:"세계 공휴일 및 기념일 검색",search:"검색: Diwali / Earth Day / Piano / Japan…",all:"전체",china:"중국 절기",global:"세계 공휴일",intl:"국제 기념일",culture:"문화·종교",music:"음악·재미",theme:"비주얼 테마"}
+      "zh-CN":{title:"全球节日纪念日与主题",close:"关闭节日日历",prev:"上个月",next:"下个月",today:"回到今天",auto:"自动匹配今日节日",searchTitle:"全球节日与纪念日速查（支持中文、英文、国家或关键词）",search:"搜索：中秋 / Diwali / 地球日 / 钢琴 / Japan…",all:"全部",china:"中国与节气",global:"全球节日",intl:"国际纪念日",culture:"文化宗教",music:"音乐趣味",theme:"视觉主题库",todayMark:"今天",none:"当天无预设节日，可在下方搜索或切换任意主题。",count:"共 {count} 个节日/纪念日",apply:"应用",items:"项",noResults:"未找到匹配的节日或纪念日"},
+      "zh-TW":{title:"全球節日紀念日與主題",close:"關閉節日日曆",prev:"上個月",next:"下個月",today:"回到今天",auto:"自動配對今日節日",searchTitle:"全球節日與紀念日速查",search:"搜尋：中秋 / Diwali / 地球日 / 鋼琴 / Japan…",all:"全部",china:"中國與節氣",global:"全球節日",intl:"國際紀念日",culture:"文化宗教",music:"音樂趣味",theme:"視覺主題庫",todayMark:"今天",none:"當天沒有預設節日，可在下方搜尋或切換任意主題。",count:"共 {count} 個節日/紀念日",apply:"套用",items:"項",noResults:"找不到符合的節日或紀念日"},
+      en:{title:"Global Holidays, Observances & Themes",close:"Close calendar",prev:"Previous month",next:"Next month",today:"Today",auto:"Automatically match today's holiday",searchTitle:"Explore global holidays and observances",search:"Search: Diwali / Earth Day / Piano / Japan…",all:"All",china:"China & Solar Terms",global:"Global Holidays",intl:"International Days",culture:"Culture & Religion",music:"Music & Fun",theme:"Visual Theme Library",todayMark:"Today",none:"No preset observance on this date. Search below or choose a theme.",count:"{count} observances",apply:"Apply",items:"items",noResults:"No matching holidays or observances found"},
+      ja:{title:"世界の祝日・記念日とテーマ",close:"カレンダーを閉じる",prev:"前の月",next:"次の月",today:"今日",auto:"今日の祝日にテーマを自動設定",searchTitle:"世界の祝日・記念日を検索",search:"検索：Diwali / Earth Day / Piano / Japan…",all:"すべて",china:"中国・節気",global:"世界の祝日",intl:"国際デー",culture:"文化・宗教",music:"音楽・イベント",theme:"ビジュアルテーマ",todayMark:"今日",none:"この日に登録された祝日はありません。検索するかテーマを選択してください。",count:"記念日 {count} 件",apply:"適用",items:"件",noResults:"一致する祝日・記念日はありません"},
+      ko:{title:"세계 공휴일·기념일 및 테마",close:"달력 닫기",prev:"이전 달",next:"다음 달",today:"오늘",auto:"오늘의 기념일 테마 자동 적용",searchTitle:"세계 공휴일 및 기념일 검색",search:"검색: Diwali / Earth Day / Piano / Japan…",all:"전체",china:"중국 절기",global:"세계 공휴일",intl:"국제 기념일",culture:"문화·종교",music:"음악·재미",theme:"비주얼 테마",todayMark:"오늘",none:"이 날짜에 등록된 기념일이 없습니다. 검색하거나 테마를 선택하세요.",count:"기념일 {count}개",apply:"적용",items:"개",noResults:"일치하는 공휴일이나 기념일이 없습니다"}
     };
     function calText(key){const lang=window.__shiguangLanguage||"zh-CN";return (CAL_TEXT[lang]||CAL_TEXT["zh-CN"])[key]||CAL_TEXT["zh-CN"][key]||key;}
     function applyCalendarLanguage(){
@@ -205,7 +205,7 @@
         selectedInfo.innerHTML = `
           <div class="cal-selected-left">
             ${CAL_ICON_SVG}
-            <span>${dateKey}${isToday ? '（今天）' : ''} · 当天无预设节日，可在下方搜索或切换任意主题。</span>
+            <span>${dateKey}${isToday ? '（' + calText('todayMark') + '）' : ''} · ${calText('none')}</span>
           </div>
         `;
         return;
@@ -218,16 +218,16 @@
               ${ICONS[ev.icon] || ICONS.sparkle}
               <div>
                 <strong>${ev.zh}</strong> <span class="cal-selected-meta">${ev.en}</span>
-                <div class="cal-selected-meta">${CAT_LABELS[ev.cat] || ev.cat} · ${ev.region} · ${ev.note}</div>
+                <div class="cal-selected-meta">${calText(ev.cat)} · ${ev.region} · ${ev.note}</div>
               </div>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" data-apply-theme="${t.id}" data-apply-label="${ev.zh}">应用「${t.name}」</button>
+            <button type="button" class="btn btn-primary btn-sm" data-apply-theme="${t.id}" data-apply-label="${ev.zh}">${calText("apply")}「${t.name}」</button>
           </div>
         `;
       }).join('');
       selectedInfo.innerHTML = `
         <div style="width:100%;display:flex;flex-direction:column;gap:8px;">
-          <div style="font-weight:600;">${dateKey}${isToday ? '（今天）' : ''} · 共 ${evs.length} 个节日/纪念日</div>
+          <div style="font-weight:600;">${dateKey}${isToday ? '（' + calText('todayMark') + '）' : ''} · ${calText('count').replace('{count}', evs.length)}</div>
           <div class="cal-selected-list">${itemsHtml}</div>
         </div>
       `;
@@ -305,10 +305,10 @@
           ev.note.toLowerCase().includes(q)
         );
       });
-      filterCount.textContent = `${matched.length} 项`;
+      filterCount.textContent = `${matched.length} ${calText('items')}`;
       resultsList.innerHTML = '';
       if (matched.length === 0) {
-        resultsList.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:14px;font-size:12px;color:var(--muted-foreground);">未找到匹配的节日或纪念日</div>';
+        resultsList.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:14px;font-size:12px;color:var(--muted-foreground);">${calText("noResults")}</div>';
         return;
       }
       matched.forEach(ev => {
