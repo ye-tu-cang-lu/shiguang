@@ -705,17 +705,34 @@
 <style id="shiguang-theme-unified-css">
 .shiguang-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:0 12px;border:1px solid rgba(128,128,128,.45);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
 .shiguang-theme-toggle:hover{border-color:#007aff;color:#007aff}
-html[data-shiguang-theme=light]{color-scheme:light;--bg:#f5f5f7;--surface:rgba(255,255,255,.82);--text:#1d1d1f;--muted:#6e6e73;--line:rgba(0,0,0,.07);--blue:#007aff;--shadow:0 12px 36px rgba(0,0,0,.055);--surface-subtle:#f2f2f7;--surface-hover:#e8e8ed}html[data-shiguang-theme=dark]{color-scheme:dark;--bg:#09090b;--surface:rgba(28,28,30,.88);--text:#f5f5f7;--muted:#98989d;--line:rgba(255,255,255,.1);--blue:#0a84ff;--shadow:0 12px 36px rgba(0,0,0,.22);--surface-subtle:#2c2c2e;--surface-hover:#3a3a3c}</style>
+html[data-shiguang-theme=light]{color-scheme:light;--bg:#f5f5f7;--surface:rgba(255,255,255,.82);--text:#1d1d1f;--muted:#6e6e73;--line:rgba(0,0,0,.07);--blue:#007aff;--shadow:0 12px 36px rgba(0,0,0,.055);--surface-subtle:#f2f2f7;--surface-hover:#e8e8ed;--background:#f5f5f7;--card:#ffffff;--foreground:#1d1d1f;--muted-foreground:#6e6e73;--tertiary:#73737a;--border:rgba(0,0,0,.07);--border-strong:rgba(0,0,0,.16);--primary:#007aff;--primary-hover:#0062cc;--primary-soft:rgba(0,122,255,.1);--primary-foreground:#fff;--accent:#34c759}html[data-shiguang-theme=dark]{color-scheme:dark;--bg:#09090b;--surface:rgba(28,28,30,.88);--text:#f5f5f7;--muted:#98989d;--line:rgba(255,255,255,.1);--blue:#0a84ff;--shadow:0 12px 36px rgba(0,0,0,.22);--surface-subtle:#2c2c2e;--surface-hover:#3a3a3c;--background:#09090b;--card:#1c1c1e;--foreground:#f5f5f7;--muted-foreground:#98989d;--tertiary:#7c7c82;--border:rgba(255,255,255,.1);--border-strong:rgba(255,255,255,.2);--primary:#0a84ff;--primary-hover:#3b9eff;--primary-soft:rgba(10,132,255,.2);--primary-foreground:#fff;--accent:#30d158}</style>
 <script id="shiguang-theme-unified">
 (function(){
 var KEY='shiguang-theme',LABELS={'zh-CN':['深色','浅色'],'zh-TW':['深色','淺色'],'en':['Dark','Light'],'ja':['ダーク','ライト'],'ko':['다크','라이트']};
-function stored(){try{var v=localStorage.getItem(KEY);if(v==='dark'||v==='light')return v;v=localStorage.getItem('psl_theme')||localStorage.getItem('braille-theme');if(v==='dark'||v==='light')return v;}catch(e){}return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+var INLINE_VARS=['--background','--card','--surface-subtle','--surface-hover','--foreground','--muted-foreground','--tertiary','--border','--border-strong','--primary','--primary-hover','--primary-soft','--primary-foreground','--accent','--bg','--surface','--text','--muted','--line','--blue','--shadow'];
+var explicit=false;
+function stored(){try{var v=localStorage.getItem(KEY);if(v==='dark'||v==='light'){explicit=true;return v;}}catch(e){}
+ /* calendar.js runs first and paints the visual theme via inline vars on <html>;
+    with no explicit user choice, mirror what is actually on screen. */
+ var bt=document.body&&document.body.getAttribute('data-theme');
+ if(bt==='dark'||bt==='light')return bt;
+ try{var fg=getComputedStyle(document.documentElement).getPropertyValue('--text').trim();
+  var m=fg.match(/#([0-9a-f]{6})/i);
+  if(m){var n=parseInt(m[1],16),lum=(0.2126*(n>>16&255)+0.7152*(n>>8&255)+0.0722*(n&255))/255;return lum>0.6?'dark':'light';}}catch(e){}
+ try{var v2=localStorage.getItem('psl_theme')||localStorage.getItem('braille-theme');if(v2==='dark'||v2==='light')return v2;}catch(e){}
+ return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
 var theme=stored();
 var btn=document.createElement('button');btn.type='button';btn.className='shiguang-theme-toggle';btn.id='shiguangThemeToggle';
 var a=document.querySelector('.topline');if(a)a.insertBefore(btn,a.querySelector('label'));
 function lang(){try{return localStorage.getItem('shiguang-language')||document.documentElement.lang||'zh-CN';}catch(e){return 'zh-CN';}}
-function apply(t,save){
- theme=t;document.documentElement.setAttribute('data-shiguang-theme',t);document.documentElement.style.colorScheme=t;
+function apply(t,save,force){
+ theme=t;
+ /* calendar.js inline vars outrank the stylesheet vars above, so a manual
+    toggle must clear them or the page never visually changes. */
+ if(force)INLINE_VARS.forEach(function(name){document.documentElement.style.removeProperty(name);});
+ document.documentElement.setAttribute('data-shiguang-theme',t);document.documentElement.style.colorScheme=t;
+ if(force&&document.body)document.body.setAttribute('data-theme',t);
+ var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',t==='dark'?'#09090b':'#f5f5f7');
  if(document.querySelector('.theme-group')||document.getElementById('themeToggle'))document.documentElement.setAttribute('data-theme',t);
  document.documentElement.setAttribute('data-theme-pref',t);
  try{localStorage.setItem('psl_theme',t);localStorage.setItem('braille-theme',t);if(save)localStorage.setItem(KEY,t);}catch(e){}
@@ -723,9 +740,12 @@ function apply(t,save){
  btn.textContent=(t==='dark'?'☀ ':'☾ ')+(t==='dark'?L[1]:L[0]);
  btn.setAttribute('aria-label',btn.textContent);btn.setAttribute('aria-pressed',String(t==='dark'));btn.title=btn.textContent;
 }
-btn.addEventListener('click',function(){apply(theme==='dark'?'light':'dark',true);});
-document.addEventListener('change',function(e){if(e.target&&/language/i.test(e.target.id||''))setTimeout(function(){apply(theme,false);},50);});
-apply(theme,false);
+btn.addEventListener('click',function(){explicit=true;apply(theme==='dark'?'light':'dark',true,true);});
+document.addEventListener('change',function(e){if(e.target&&/language/i.test(e.target.id||''))setTimeout(function(){apply(theme,false,explicit);},50);});
+/* A calendar/holiday theme pick repaints via inline vars and wins visually;
+   drop the explicit choice and re-sync the button label to the screen. */
+window.addEventListener('themechange',function(){explicit=false;try{localStorage.removeItem(KEY);}catch(e){}apply(stored(),false,false);});
+apply(theme,false,explicit);
 })();
 </script>
 </body>
