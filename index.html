@@ -683,6 +683,8 @@
           if(dict[key]) el.setAttribute("aria-label",dict[key]);
         });
         select.value=lang;
+        window.__shiguangLanguage=lang;
+        window.dispatchEvent(new Event("shiguanglanguagechange"));
         try{localStorage.setItem("shiguang-language",lang);}catch(_){}
       }
       select.addEventListener("change",()=>applyLanguage(select.value));
