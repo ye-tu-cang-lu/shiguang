@@ -38,13 +38,494 @@
     button{font:inherit}
     button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid rgba(0,122,255,.5);outline-offset:3px}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
-  </style>
+  
+:root{--background:var(--bg);--card:var(--surface);--surface-subtle:#f2f2f7;--surface-hover:#e8e8ed;--foreground:var(--text);--muted-foreground:var(--muted);--border:var(--line);--border-strong:rgba(0,0,0,.16);--primary:var(--blue);--primary-soft:rgba(0,122,255,.1);--primary-foreground:#fff;--accent:#34c759}
+.topline{flex-wrap:wrap}.calendar-launch{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--surface);color:var(--text);font:inherit;font-size:12px;cursor:pointer}.calendar-launch:hover{border-color:var(--blue);color:var(--blue)}
+.cal-backdrop{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.48);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}.cal-backdrop.hidden{display:none!important}
+.cal-modal{width:100%;max-width:720px;max-height:88vh;overflow-y:auto;background:var(--card);color:var(--foreground);border:1px solid var(--border-strong);border-radius:22px;box-shadow:0 24px 64px rgba(0,0,0,.35);padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.cal-header,.cal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.cal-title-wrap{display:flex;align-items:center;gap:9px}.cal-title{font-size:16px;font-weight:700}.cal-close-btn{width:32px;height:32px;border-radius:50%;background:var(--surface-subtle);border:1px solid var(--border);display:inline-flex;align-items:center;justify-content:center;color:var(--foreground)}
+.cal-nav{display:inline-flex;align-items:center;gap:6px}.cal-month-label{min-width:112px;text-align:center;font-size:14px;font-weight:700}.cal-auto-row{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted-foreground);cursor:pointer}
+.cal-weekdays,.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal-weekdays span{text-align:center;font-size:11px;font-weight:600;color:var(--muted-foreground);padding:4px 0}
+.cal-day{min-height:48px;border-radius:11px;background:var(--surface-subtle);border:1px solid transparent;padding:5px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2px;font-size:12px;color:var(--foreground)}.cal-day.is-other{opacity:.34;cursor:default}.cal-day.is-holiday{cursor:pointer;border-color:var(--border-strong);font-weight:600}.cal-day.is-today{border:2px solid var(--primary);background:var(--primary-soft)}.cal-day-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;line-height:1.1;color:var(--muted-foreground);max-width:100%;overflow:hidden;white-space:nowrap}.cal-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.cal-selected-info{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 13px;border-radius:12px;background:var(--surface-subtle);border:1px solid var(--border);font-size:12px}.cal-selected-left,.cal-selected-item-left{display:flex;align-items:center;gap:8px}.cal-selected-list{display:flex;flex-direction:column;gap:8px}.cal-selected-item{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.cal-selected-meta,.cal-result-sub{font-size:11px;color:var(--muted-foreground)}
+.theme-section-title{font-size:12px;font-weight:700;color:var(--muted-foreground)}.theme-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.theme-card{display:flex;flex-direction:column;gap:6px;padding:9px 10px;border-radius:12px;background:var(--surface-subtle);border:1.5px solid var(--border);text-align:left;color:var(--foreground)}.theme-card.is-active{border-color:var(--primary);background:var(--primary-soft)}.theme-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}.theme-card-name{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600}.theme-card-name svg{width:14px;height:14px}.theme-swatches{display:inline-flex;gap:3px}.theme-swatches i{width:11px;height:11px;border-radius:50%;border:1px solid rgba(128,128,128,.28)}.theme-card-date{font-size:10px;color:var(--muted-foreground)}
+.cal-search-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cal-search-input{flex:1;min-width:150px;border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:var(--surface);color:var(--foreground);font:inherit;font-size:13px}.cal-count-pill{font-size:11px;padding:4px 8px;border-radius:999px;background:var(--surface-subtle);color:var(--muted-foreground)}.cal-cat-pills{display:flex;gap:6px;flex-wrap:wrap}.cal-cat-pill{border:1px solid var(--border);border-radius:999px;padding:5px 10px;background:var(--surface-subtle);font-size:11px;color:var(--foreground)}.cal-cat-pill.is-active{background:var(--primary-soft);color:var(--primary);border-color:var(--primary)}
+.cal-results-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:260px;overflow:auto}.cal-result-card{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--border);border-radius:11px;padding:9px;background:var(--surface-subtle);color:var(--foreground)}.cal-result-left{display:flex;align-items:center;gap:8px;min-width:0}.cal-result-title{font-size:12px;font-weight:600}.cal-result-date{font-size:11px;color:var(--muted-foreground);white-space:nowrap}
+.cal-backdrop .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:30px;padding:0 11px;border-radius:9px;border:1px solid var(--border);background:var(--surface-subtle);color:var(--foreground);font:inherit;font-size:12px;cursor:pointer}.cal-backdrop .btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}.cal-backdrop .ios-switch{position:relative;display:inline-flex;width:40px;height:24px;flex-shrink:0}.cal-backdrop .ios-switch input{opacity:0;width:0;height:0;position:absolute}.cal-backdrop .ios-switch-track{position:absolute;inset:0;border-radius:999px;background:#aaa}.cal-backdrop .ios-switch-track:after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}.cal-backdrop .ios-switch input:checked+.ios-switch-track{background:var(--primary)}.cal-backdrop .ios-switch input:checked+.ios-switch-track:after{transform:translateX(16px)}
+@media(max-width:600px){.theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cal-day{min-height:44px;padding:4px 2px}.cal-day-badge-text{display:none}.cal-results-list{grid-template-columns:1fr}.cal-modal{padding:15px;max-height:92vh}}
+
+/* Calendar Trigger */
+.cal-trigger-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+/* Calendar Modal / Drawer */
+.cal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.cal-backdrop.hidden { display: none !important; }
+.cal-modal {
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.cal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.cal-title-wrap svg { width: 18px; height: 18px; color: var(--primary); }
+.cal-title { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
+.cal-close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--foreground);
+}
+.cal-close-btn:hover { background: var(--surface-hover); }
+.cal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cal-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cal-month-label {
+  min-width: 112px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.cal-auto-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+.cal-weekdays, .cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.cal-weekdays span {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted-foreground);
+  padding: 4px 0;
+}
+.cal-day {
+  min-height: 48px;
+  border-radius: 11px;
+  background: var(--surface-subtle);
+  border: 1px solid transparent;
+  padding: 5px 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--foreground);
+  transition: background-color 0.14s, border-color 0.14s, transform 0.1s;
+}
+.cal-day.is-other {
+  opacity: 0.34;
+  cursor: default;
+}
+.cal-day.is-holiday {
+  cursor: pointer;
+  border-color: var(--border-strong);
+  font-weight: 600;
+}
+.cal-day.is-holiday:hover {
+  background: var(--surface-hover);
+  transform: translateY(-1px);
+}
+.cal-day.is-today {
+  border: 2px solid var(--primary);
+  background: var(--primary-soft);
+}
+.cal-day-num {
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.cal-day-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  line-height: 1.1;
+  color: var(--muted-foreground);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.cal-selected-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+.cal-selected-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cal-selected-left svg { width: 16px; height: 16px; color: var(--primary); flex-shrink: 0; }
+.theme-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted-foreground);
+  letter-spacing: 0.02em;
+}
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cal-day { min-height: 44px; padding: 4px 2px; }
+.cal-day-badge-text { display: none; }
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1.5px solid var(--border);
+  text-align: left;
+  transition: transform 0.12s, border-color 0.14s, background-color 0.14s;
+}
+.theme-card:hover { background: var(--surface-hover); transform: translateY(-1px); }
+.theme-card.is-active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+.theme-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.theme-card-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.theme-card-name svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--primary); }
+.theme-swatches {
+  display: inline-flex;
+  gap: 3px;
+}
+.theme-swatches i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(128,128,128,0.28);
+  display: block;
+}
+.theme-card-date {
+  font-size: 10px;
+  color: var(--muted-foreground);
+}
+/* === Unified Holiday Entry === */
+
+.cal-trigger-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+}
+.cal-trigger-icon svg {
+  width: 14px;
+  height: 14px;
+}
+.cal-toggles-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+/* === Global Holidays Search, Category Filter & Multi-Event Day Detail === */
+.cal-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cal-search-input {
+  flex: 1 1 200px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 13px;
+}
+.cal-search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--card);
+}
+.cal-count-pill {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--muted-foreground);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 9999px;
+}
+.cal-cat-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cal-cat-pill {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 500;
+  background: var(--surface-subtle);
+  color: var(--muted-foreground);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.cal-cat-pill:hover { color: var(--foreground); background: var(--surface-hover); }
+.cal-cat-pill.is-active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+.cal-selected-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cal-selected-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.cal-selected-item-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+.cal-selected-item-left svg {
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.cal-selected-meta {
+  font-size: 11px;
+  color: var(--muted-foreground);
+}
+.cal-results-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  max-height: 210px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.cal-results-list { grid-template-columns: 1fr; }
+.cal-result-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  text-align: left;
+  cursor: pointer;
+}
+.cal-result-card:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.cal-result-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.cal-result-left svg { width: 14px; height: 14px; color: var(--primary); flex-shrink: 0; }
+.cal-result-title { font-size: 12px; font-weight: 600; color: var(--foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-result-sub { font-size: 10px; color: var(--muted-foreground); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-result-date { font-size: 10px; font-family: var(--font-mono); color: var(--muted-foreground); flex-shrink: 0; }
+.search-input, .cal-search-input {
+  border-radius: var(--m3-shape-pill);
+  border: 1px solid transparent;
+  background: var(--surface-subtle);
+  padding: 0 16px;
+}
+.search-input:focus, .cal-search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-soft);
+}
+.song-card, .import-tile, .theme-card {
+  border-radius: 16px;
+}
+/* Google Calendar-inspired Material 3 Dialog */
+.cal-modal {
+  border-radius: var(--m3-shape-dialog);
+  box-shadow: var(--m3-elev-3);
+  border: 1px solid var(--border);
+  padding: 22px 24px 24px;
+}
+.cal-day {
+  border-radius: 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  min-height: 50px;
+}
+.cal-day:not(.is-other):hover {
+  background: var(--surface-subtle);
+}
+.cal-day.is-holiday {
+  background: var(--surface-subtle);
+  border-color: transparent;
+}
+.cal-day.is-holiday:hover {
+  background: var(--surface-hover);
+  transform: none;
+}
+.cal-day.is-today {
+  border: none;
+  background: var(--primary-soft);
+}
+.cal-day.is-today .cal-day-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+.cal-day-badge {
+  padding: 1px 6px;
+  border-radius: 9999px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 9.5px;
+}
+.cal-cat-pill {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.cal-cat-pill.is-active {
+  background: var(--primary-soft);
+  border-color: transparent;
+  color: var(--foreground);
+}
+.cal-cat-pill.is-active::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  display: inline-block;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/contain no-repeat;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.cal-selected-info {
+  border-radius: 16px;
+  padding: 12px 14px;
+}
+.cal-selected-item {
+  border-radius: 14px;
+}
+.cal-result-card {
+  border-radius: 14px;
+}
+.theme-card.is-active {
+  box-shadow: inset 0 0 0 1px var(--primary);
+}</style>
 </head>
 <body>
   <main>
     <header>
       <div class="topline">
         <div class="eyebrow" data-i18n="eyebrow">A small collection of useful things</div>
+        <button class="calendar-launch" id="calendarToggle" type="button" aria-controls="holidayCalendarModal" aria-expanded="false" aria-haspopup="dialog" aria-label="打开全球节日日历"><span id="calTriggerIcon" aria-hidden="true">▦</span><span id="calTriggerLabel">日历</span><span class="cal-trigger-dot" id="calTodayDot" aria-hidden="true"></span></button>
         <label><span class="sr-only" data-i18n="languageLabel">语言</span>
           <select id="languageSelect" class="language" aria-label="Language">
             <option value="zh-CN">简体中文</option><option value="en">English</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option>
@@ -75,6 +556,68 @@
       <a href="https://t.me/YeTuCangLuHub" target="_blank" rel="noopener noreferrer" data-i18n="telegram">Telegram 频道</a>
     </footer>
   </main>
+  <div aria-labelledby="calModalTitle" aria-modal="true" class="cal-backdrop hidden" id="holidayCalendarModal" role="dialog">
+<div class="cal-modal">
+<div class="cal-header">
+<div class="cal-title-wrap">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="2" x2="22" y1="12" y2="12"></line>
+<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+</svg>
+<h2 class="cal-title" id="calModalTitle">全球节日纪念日与主题</h2>
+<span class="cal-count-pill" id="calTotalBadge">193 个节日</span>
+</div>
+<button aria-label="关闭节日日历" class="cal-close-btn" id="calCloseBtn" type="button">
+<svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="16">
+<line x1="18" x2="6" y1="6" y2="18"></line>
+<line x1="6" x2="18" y1="6" y2="18"></line>
+</svg>
+</button>
+</div>
+<div class="cal-toolbar">
+<div class="cal-nav">
+<button aria-label="上个月" class="btn btn-sm" id="calPrevMonthBtn" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="14"><polyline points="15 18 9 12 15 6"></polyline></svg>
+</button>
+<span class="cal-month-label" id="calMonthLabel">2026年 12月</span>
+<button aria-label="下个月" class="btn btn-sm" id="calNextMonthBtn" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="14"><polyline points="9 18 15 12 9 6"></polyline></svg>
+</button>
+<button class="btn btn-sm" id="calTodayBtn" type="button">回到今天</button>
+</div>
+<div class="cal-toggles-row">
+<label class="cal-auto-row">
+<span class="ios-switch"><input checked="" id="autoHolidayToggle" type="checkbox"/><span class="ios-switch-track"></span></span>
+<span>自动匹配今日节日</span>
+</label>
+</div>
+</div>
+<div aria-hidden="true" class="cal-weekdays">
+<span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+</div>
+<div aria-label="月份日历" class="cal-days" id="calDaysGrid"></div>
+<div aria-live="polite" class="cal-selected-info" id="calSelectedInfo"></div>
+<div class="theme-section-title">全球节日与纪念日速查（支持中文、英文、国家或关键词）</div>
+<div class="cal-search-row">
+<input aria-label="搜索全球节日纪念日" class="cal-search-input" id="calSearchInput" placeholder="搜索：中秋 / Diwali / 地球日 / 钢琴 / Japan…" type="search"/>
+<span class="cal-count-pill" id="calFilterCount"></span>
+</div>
+<div aria-label="节日分类筛选" class="cal-cat-pills" id="calCatPills" role="group">
+<button class="cal-cat-pill is-active" data-cat="all" type="button">全部</button>
+<button class="cal-cat-pill" data-cat="china" type="button">中国与节气</button>
+<button class="cal-cat-pill" data-cat="global" type="button">全球节日</button>
+<button class="cal-cat-pill" data-cat="intl" type="button">国际纪念日</button>
+<button class="cal-cat-pill" data-cat="culture" type="button">文化宗教</button>
+<button class="cal-cat-pill" data-cat="music" type="button">音乐趣味</button>
+</div>
+<div aria-label="筛选结果" class="cal-results-list" id="calResultsList"></div>
+<div class="theme-section-title">视觉主题库（2 基础 + 14 旗舰节日 + 12 氛围主题）</div>
+<div class="theme-grid" id="holidayThemeGrid"></div>
+</div>
+</div>
+
+  <script src="./calendar.js"></script>
   <script>
     (function(){
       const dictionaries={
