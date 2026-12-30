@@ -217,7 +217,7 @@
             <div class="cal-selected-item-left">
               ${ICONS[ev.icon] || ICONS.sparkle}
               <div>
-                <strong>${ev.zh}</strong> <span class="cal-selected-meta">${ev.en}</span>
+                <strong>${(window.__shiguangLanguage === "zh-CN" || window.__shiguangLanguage === "zh-TW") ? ev.zh : ev.en}</strong> <span class="cal-selected-meta">${(window.__shiguangLanguage === "zh-CN" || window.__shiguangLanguage === "zh-TW") ? ev.en : ev.zh}</span>
                 <div class="cal-selected-meta">${calText(ev.cat)} · ${ev.region} · ${ev.note}</div>
               </div>
             </div>
@@ -267,12 +267,12 @@
         let badgeHtml = '';
         if (evs.length === 1) {
           const t = THEME_MAP[evs[0].theme] || THEME_MAP.peace;
-          badgeHtml = `<span class="cal-day-badge"><i class="cal-dot" style="background:${t.swatch[1]}"></i><span class="cal-day-badge-text">${evs[0].zh}</span></span>`;
+          badgeHtml = `<span class="cal-day-badge"><i class="cal-dot" style="background:${t.swatch[1]}"></i><span class="cal-day-badge-text">${(window.__shiguangLanguage === "zh-CN" || window.__shiguangLanguage === "zh-TW") ? evs[0].zh : evs[0].en}</span></span>`;
         } else if (evs.length > 1) {
           const t = THEME_MAP[evs[0].theme] || THEME_MAP.peace;
-          badgeHtml = `<span class="cal-day-badge"><i class="cal-dot" style="background:${t.swatch[1]}"></i><span class="cal-day-badge-text">${evs[0].zh}+${evs.length - 1}</span></span>`;
+          badgeHtml = `<span class="cal-day-badge"><i class="cal-dot" style="background:${t.swatch[1]}"></i><span class="cal-day-badge-text">${(window.__shiguangLanguage === "zh-CN" || window.__shiguangLanguage === "zh-TW") ? evs[0].zh : evs[0].en}+${evs.length - 1}</span></span>`;
         } else if (isToday) {
-          badgeHtml = '<span class="cal-day-badge"><span class="cal-day-badge-text">今天</span></span>';
+          badgeHtml = '<span class="cal-day-badge"><span class="cal-day-badge-text">${calText("todayMark")}</span></span>';
         }
 
         btn.innerHTML = `<span class="cal-day-num">${d}</span>${badgeHtml}`;
@@ -308,7 +308,7 @@
       filterCount.textContent = `${matched.length} ${calText('items')}`;
       resultsList.innerHTML = '';
       if (matched.length === 0) {
-        resultsList.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:14px;font-size:12px;color:var(--muted-foreground);">${calText("noResults")}</div>';
+        resultsList.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:14px;font-size:12px;color:var(--muted-foreground);">${calText("noResults")}</div>`;
         return;
       }
       matched.forEach(ev => {
@@ -320,7 +320,7 @@
           <div class="cal-result-left">
             ${ICONS[ev.icon] || ICONS.sparkle}
             <div style="min-width:0;">
-              <div class="cal-result-title">${ev.zh}</div>
+              <div class="cal-result-title">${(window.__shiguangLanguage === "zh-CN" || window.__shiguangLanguage === "zh-TW") ? ev.zh : ev.en}</div>
               <div class="cal-result-sub">${ev.region} · ${ev.en}</div>
             </div>
           </div>
