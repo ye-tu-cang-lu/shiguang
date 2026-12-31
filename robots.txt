@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ye-tu-cang-lu.github.io/shiguang/sitemap.xml
