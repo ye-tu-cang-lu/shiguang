@@ -532,6 +532,9 @@ footer{white-space:nowrap}
 .sg-clock-time{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:clamp(34px,8vw,46px);font-weight:700;letter-spacing:.02em;line-height:1;color:var(--text);font-variant-numeric:tabular-nums}
 .sg-clock-date{font-size:14px;color:var(--muted)}
 .sg-clock-time .sg-sec{color:var(--blue)}
+.sg-loc{display:block;margin:-6px 0 12px;font-size:13px;color:var(--muted)}
+.sg-loc button{border:0;background:none;color:var(--blue);font:inherit;padding:4px 0;cursor:pointer}
+.sg-loc small{display:block;font-size:11px;opacity:.75;margin-top:2px}
 </style>
 </head>
 <body>
@@ -548,6 +551,7 @@ footer{white-space:nowrap}
       </div>
       <h1>拾光<span aria-hidden="true">.</span></h1>
       <div class="sg-clock" aria-label="clock"><span class="sg-clock-time" id="sgClock">--:--<span class="sg-sec">:--</span></span><span class="sg-clock-date" id="sgClockDate"></span></div>
+      <div class="sg-loc"><button type="button" id="sgLocBtn">📍 显示我的位置</button><span id="sgLocText"></span><small id="sgLocNote"></small></div>
       <p class="intro" data-i18n="intro">把一些简单、有趣、实用的小工具，安静地放在浏览器里。无需安装，打开即用。</p>
     </header>
     <nav class="grid" aria-label="工具列表" data-i18n-aria="toolsLabel">
@@ -787,6 +791,36 @@ apply(theme,false,explicit);
   }
   tick();setInterval(tick,1000);
   window.addEventListener('shiguanglanguagechange',tick);
+})();
+</script>
+<script id="sg-loc-js">
+(function(){
+  var btn=document.getElementById('sgLocBtn'),txt=document.getElementById('sgLocText'),note=document.getElementById('sgLocNote');
+  if(!btn)return;
+  var T={'zh-CN':['📍 显示我的位置','定位中…','位置不可用','位置只在本机显示；城市名由 BigDataCloud 反向编码查询'],
+  'zh-TW':['📍 顯示我的位置','定位中…','位置不可用','位置只在本機顯示；城市名由 BigDataCloud 反向編碼查詢'],
+  'en':['📍 Show my location','Locating…','Location unavailable','Shown only on this device; city name via BigDataCloud reverse geocoding'],
+  'ja':['📍 位置を表示','取得中…','位置を取得できません','この端末のみに表示；都市名は BigDataCloud で検索'],
+  'ko':['📍 내 위치 표시','위치 확인 중…','위치를 사용할 수 없음','이 기기에만 표시; 도시명은 BigDataCloud 조회']};
+  function L(){return T[window.__shiguangLanguage||document.documentElement.lang]||T['zh-CN'];}
+  function label(){btn.textContent=L()[0];}
+  label();window.addEventListener('shiguanglanguagechange',label);
+  btn.onclick=function(){
+    if(!navigator.geolocation){txt.textContent=L()[2];return;}
+    txt.textContent=L()[1];btn.disabled=true;
+    navigator.geolocation.getCurrentPosition(function(pos){
+      var la=pos.coords.latitude,lo=pos.coords.longitude;
+      var coords=la.toFixed(4)+', '+lo.toFixed(4);
+      var lang=(window.__shiguangLanguage||'zh').split('-')[0];
+      fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?latitude='+la+'&longitude='+lo+'&localityLanguage='+lang)
+        .then(function(r){return r.json();})
+        .then(function(j){
+          var place=[j.city||j.locality,j.principalSubdivision,j.countryName].filter(Boolean).join(' · ');
+          txt.textContent=place||coords;note.textContent=L()[3];btn.style.display='none';
+        })
+        .catch(function(){txt.textContent=coords;note.textContent=L()[3];btn.style.display='none';});
+    },function(){txt.textContent=L()[2];btn.disabled=false;},{timeout:10000});
+  };
 })();
 </script>
 </body>
