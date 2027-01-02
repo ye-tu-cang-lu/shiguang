@@ -539,7 +539,7 @@ footer{white-space:nowrap}
 .sg-clock .calendar-launch:hover{color:var(--blue)}
 .sg-clock .calendar-launch svg{width:14px;height:14px}
 </style>
-</head>
+<style>#calendarToggle{display:none!important}#sgClockDate{cursor:pointer}</style></head>
 <body>
   <main>
     <header>
@@ -825,5 +825,5 @@ apply(theme,false,explicit);
   };
 })();
 </script>
-</body>
+<script>document.getElementById("sgClockDate").addEventListener("click",function(){document.getElementById("calendarToggle").click()});</script></body>
 </html>
