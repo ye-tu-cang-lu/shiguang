@@ -1,4 +1,4 @@
-const CACHE_NAME = "shiguang-shell-v6";
+const CACHE_NAME = "shiguang-shell-v7";
 const APP_SHELL = ["./", "./index.html"];
 
 self.addEventListener("install", event => {
